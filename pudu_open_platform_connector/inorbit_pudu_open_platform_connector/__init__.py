@@ -12,4 +12,4 @@ __email__ = "argenis@nexusamr.com"
 try:
     __version__ = metadata.version("pudu-open-platform-connector")
 except metadata.PackageNotFoundError:
-    __version__ = "unknown"
+    __version__ = "0.2.0"

@@ -4,7 +4,7 @@
 
 [project]
 name = "inorbit-pudu-open-platform-connector"
-version = "0.1.0"
+version = "0.2.0"
 description = "InOrbit connector for pudu_open_platform"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -102,7 +102,7 @@ dev = [
 ]
 
 [tool.bumpversion]
-current_version = "0.1.0"
+current_version = "0.2.0"
 commit = true
 tag = true
 
