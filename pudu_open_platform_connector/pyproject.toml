@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 Nexus AMR, Inc.
+#
+# SPDX-License-Identifier: MIT
+
+[project]
+name = "inorbit-pudu-open-platform-connector"
+version = "0.1.0"
+description = "InOrbit connector for pudu_open_platform"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [
+    { name = "Nexus AMR, Inc.", email = "argenis@nexusamr.com" },
+]
+maintainers = [
+    { name = "Nexus AMR, Inc.", email = "argenis@nexusamr.com" },
+]
+keywords = ["inorbit", "connector", "edge-connector", "robotics", "robops", "pudu_open_platform"]
+classifiers = [
+    "Topic :: Scientific/Engineering",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "inorbit-connector[system-stats]~=2.2.0", # TODO: Replace with the latest version from https://github.com/inorbit-ai/inorbit-connector-python
+    # Other runtime dependencies go here
+]
+
+[project.urls]
+Homepage = "https://github.com/nexus-amr/pudu-open-platform-connector"
+Documentation = "https://github.com/nexus-amr/pudu-open-platform-connector#readme"
+Repository = "https://github.com/nexus-amr/pudu-open-platform-connector"
+Issues = "https://github.com/nexus-amr/pudu-open-platform-connector/issues"
+
+[project.optional-dependencies]
+dev = [
+    # TODO: Make sure to replace with the latest version of the tools
+    "coverage~=7.11",
+    "pytest~=8.4",
+    "pytest-asyncio~=1.2",
+    "tox~=4.32",
+    "tox-uv~=1.29",
+    "colorlog~=6.10.1",
+    "ruff>=0.14.7",
+    "bump-my-version~=1.2.4",
+]
+
+[project.scripts]
+pudu-open-platform-connector = "pudu_open_platform_connector.pudu_open_platform_connector:start"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pudu_open_platform_connector"]
+
+[tool.coverage.run]
+source = ["pudu_open_platform_connector/"]
+
+[tool.coverage.report]
+fail_under = 0
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.tox]
+env_list = ["py313"]
+
+[tool.tox.gh]
+python = { "3.13" = "py313" }
+
+[tool.tox.env_run_base]
+extras = ["dev"]
+commands = [
+    [
+        "ruff",
+        "check",
+    ],
+    [
+        "coverage",
+        "run",
+        "-m",
+        "pytest",
+    ],
+    [
+        "coverage",
+        "html",
+        "-d",
+        "{envlogdir}/coverage",
+    ],
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "ruff>=0.15.10",
+]
+
+[tool.bumpversion]
+current_version = "0.1.0"
+commit = true
+tag = true
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "inorbit_pudu_open_platform_connector/__init__.py"
+search = '__version__ = "{current_version}"'
+replace = '__version__ = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "docker/examples/run.sh"
+search = 'CONNECTOR_VERSION="${{CONNECTOR_VERSION:-"{current_version}"}}"'
+replace = 'CONNECTOR_VERSION="${{CONNECTOR_VERSION:-"{new_version}"}}"'
+
+[[tool.bumpversion.files]]
+filename = "docker/README.md"
+search = '{current_version}'
+replace = '{new_version}'
+
